@@ -55,12 +55,28 @@ Output variants occuring _de novo_ in affected child(ren) of a parent-child trio
 
 As above, but using some sensible filters to reduce false-positives:
 
-`vase -i input.bcf --ped trios.ped --de_novo --het_ab 0.27 --control_het_ab 0.05 --dp 10 --gq 20 --freq 1e-5 -o dnms.bcf`
-
+~~~
+vase -i input.bcf \
+--ped trios.ped \
+--de_novo \
+--het_ab 0.27 \
+--control_het_ab 0.05 \
+--dp 10 \
+--gq 20 \
+--freq 1e-5 \
+-o dnms.bcf
+~~~
 Output rare variants with HIGH or MODERATE VEP impact in canonical transcripts and match recessive inheritance in families:
 
-`vase -i annotated.vep.bcf --freq 0.005 --impact HIGH MODERATE --canonical --ped trios.ped --recessive -o recessives.bcf`
-
+~~~
+vase -i annotated.vep.bcf \
+--freq 0.005 \
+--impact HIGH MODERATE \
+--canonical \
+--ped trios.ped \
+--recessive \
+-o recessives.bcf
+~~~
 Optionally combine variants and write report in either XLSX or JSON format:
 
 ~~~
