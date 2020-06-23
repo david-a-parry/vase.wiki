@@ -1,5 +1,7 @@
 # VASE 
 
+## THIS WIKI IS UNDER CONSTRUCTION
+
 ## What is VASE?
 
 VASE stands for Variant Annotation, Segregation and Exclusion. It provides a program to filter and annotate variant data (in [VCF/BCF](https://en.wikipedia.org/wiki/Variant_Call_Format) format) according to user-specified criteria. Example use cases include:
@@ -11,3 +13,4 @@ VASE stands for Variant Annotation, Segregation and Exclusion. It provides a pro
 * Filtering variants/genotypes based on depth data and quality metrics
 
 For installation instructions see the [README](https://github.com/gantzgraf/vase)
+
