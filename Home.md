@@ -1,4 +1,4 @@
-# VASE (Variant Annotation, Segregation and Exclusion)
+# VASE 
 
 ## What is VASE?
 
