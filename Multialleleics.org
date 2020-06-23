@@ -1,6 +1,6 @@
 * Multialleleic Variants
 
-VASE does not require that multiallelic variants be [decomposed](https://genome.sph.umich.edu/wiki/Vt#Decompose) and in some cases doing so would lose information that might be used by some of VASE's filtering methods. Whether you choose to decompose multiallelic variants before running VASE will depend on the type of analysis you are doing.
+VASE does not require that multiallelic variants be [[https://genome.sph.umich.edu/wiki/Vt#Decompose][decomposed]] and in some cases doing so would lose information that might be used by some of VASE's filtering methods. Whether you choose to decompose multiallelic variants before running VASE will depend on the type of analysis you are doing.
 
 Generally speaking, if you are doing analysis which looks at sample genotypes and filters within the same VCF (e.g. familial segregation analysis, case-control analysis) my recommendation would be _not to decompose_ variants; instead vase_reporter can be used to separate out the alleles of interest once you have finished your segregation filtering analysis. However, if you are only interested in site-level information, variant decomposition may be useful to separate out e.g. a common SNP at the same site as a rare variant.
 
