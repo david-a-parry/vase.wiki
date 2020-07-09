@@ -30,7 +30,7 @@ VASE should work with joint genotyping output from [GATK](https://gatk.broadinst
 
 ~~~
 # example freebayes command to output GQ scores
-freebayes -f ref.fasta --standard-filters -= child.bam mum.bam dad.bam | bcftools view -O b -o variants.bcf
+freebayes -f ref.fasta --standard-filters --genotype-qualities child.bam mum.bam dad.bam | bcftools view -O b -o variants.bcf
 
 # example bcftools command to output GQ and AD fields
 bcftools mpileup -Ou -a FMT/AD -f $hg38 child.bam mum.bam dad.bam | bcftools call -mv -f GQ -O b -o variants.bcf
@@ -43,6 +43,9 @@ VASE has limited support for structural variants, currently only supporting outp
 ### Functional Annotation
 
 VASE supports filtering using functional annotations from Ensembl's [Variant Effect Predictor](http://www.ensembl.org/info/docs/tools/vep/index.html). In order to have all the relevant annotations please run VEP with the `--everything` flag and `--fasta` argument along with any desired plugins. You must also use the `--vcf` flag to make VEP to produce VCF format output. While VASE should be able to decipher consequences correctly at multiallelic variant sites, it is also a good idea to run VEP with the `--allele_number` flag to prevent any ambiguity.
+
+
+***
 
 
 ## Examples
