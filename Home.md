@@ -33,7 +33,7 @@ VASE should work with joint genotyping output from [GATK](https://gatk.broadinst
 freebayes -f ref.fasta --standard-filters --genotype-qualities child.bam mum.bam dad.bam | bcftools view -O b -o variants.bcf
 
 # example bcftools command to output GQ and AD fields
-bcftools mpileup -Ou -a FMT/AD -f $hg38 child.bam mum.bam dad.bam | bcftools call -mv -f GQ -O b -o variants.bcf
+bcftools mpileup -Ou -a FMT/AD -f ref.fasta child.bam mum.bam dad.bam | bcftools call -mv -f GQ -O b -o variants.bcf
 ~~~
 
 Standard GATK and Strelka workflows should output the necessary annotations by default.
