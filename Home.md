@@ -18,7 +18,32 @@ VASE requires python3 and can be installed using pip or the setup.py script incl
 
 `pip3 install git+git://github.com/david-a-parry/vase.git#egg=project[BGZIP,REPORTER,MYGENE] --user`
 
-For more detailed installation instructions see the [README](https://github.com/gantzgraf/vase). 
+For more detailed installation instructions see the [README](https://github.com/gantzgraf/vase).
+
+## Preparing Your Input
+
+### Joint-Genotyping
+
+Basic features of VASE should work with any correctly formatted VCF. However, assuming you want to analyze genotype data in cohorts and families, you should ensure that you genotype samples together. For example, if you want to detect de novo variants in a trio, it is essential that parents and children are genotyped at the same time. Joint-genotyping also presents more opportunities to filter out artefacts, for example by looking at allele depth data in control samples called as homozygous reference (0/0).
+
+VASE should work with joint genotyping output from [GATK](https://gatk.broadinstitute.org), [freebayes](https://github.com/ekg/freebayes), [Strelka2](https://github.com/Illumina/strelka) and [bcftools](https://samtools.github.io/bcftools/). If using a tool that does not by default output genotype quality (GQ) scores (such as freebayes and bcftools) or AD FORMAT fields (such as bcftools) it is recommended to turn on these annotations - for example:
+
+~~~
+# example freebayes command to output GQ scores
+freebayes -f ref.fasta --standard-filters -= child.bam mum.bam dad.bam | bcftools view -O b -o variants.bcf
+
+# example bcftools command to output GQ and AD fields
+bcftools mpileup -Ou -a FMT/AD -f $hg38 child.bam mum.bam dad.bam | bcftools call -mv -f GQ -O b -o variants.bcf
+~~~
+
+Standard GATK and Strelka workflows should output the necessary annotations by default.
+
+VASE has limited support for structural variants, currently only supporting output from [Manta](https://github.com/Illumina/manta). The default settings for Manta will produce a VCF compatible with VASE. For family studies, as for short-variant genotypers, all samples should be genotyped together.
+
+### Functional Annotation
+
+VASE supports filtering using functional annotations from Ensembl's [Variant Effect Predictor](http://www.ensembl.org/info/docs/tools/vep/index.html). In order to have all the relevant annotations please run VEP with the `--everything` flag and `--fasta` argument along with any desired plugins. You must also use the `--vcf` flag to make VEP to produce VCF format output. While VASE should be able to decipher consequences correctly at multiallelic variant sites, it is also a good idea to run VEP with the `--allele_number` flag to prevent any ambiguity.
+
 
 ## Examples
 
