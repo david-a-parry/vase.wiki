@@ -26,8 +26,12 @@ Use exome data from gnomAD to remove variants with an allele frequency of 1% or 
 
 Annotate gnomAD and dbSNP frequencies but do not filter.
 
-`vase -i input.bcf -g gnomad.exomes.r2.1.1.sites.vcf.bgz gnomad.genomes.r2.1.1.sites.vcf.bgz -d dbSNP151.vcf.gz -o annotated.bcf`
-
+~~~
+vase -i input.bcf \
+-g gnomad.exomes.r2.1.1.sites.vcf.bgz gnomad.genomes.r2.1.1.sites.vcf.bgz \
+-d dbSNP151.vcf.gz \
+-o annotated.bcf
+~~~
 Annotation with large datafiles such as gnomAD data can be slow. Frequency information in annotated VCFs can be used to filter post-annotation which is a faster option if you are likely to be performing different types of filtering on the same VCF.
 
 ~~~
