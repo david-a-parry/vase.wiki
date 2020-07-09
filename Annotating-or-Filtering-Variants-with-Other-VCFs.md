@@ -8,9 +8,9 @@ To use a VCF for filtering or annotation (`--vcf_filter`) it must be either a bg
 
 Your input (`--input`) VCF does not need to be compressed or sorted, but it is **highly recommended that you use a sorted input VCF** which will allow VASE to use a much faster look-up algorithm.
 
-### Custom VCF Filtering
+## Custom VCF Filtering
 
-VASE provides convenience methods for filtering using gnomAD, dbSNP or ClinVar data (see [below](#special-case-vcf-filters). To provide your own VCF filter for filtering or annotating your input you can use the `--vcf_filter` argument as follows:
+VASE provides convenience methods for filtering using gnomAD, dbSNP or ClinVar data (see [below](#special-case-vcf-filters)). To provide your own VCF filter for filtering or annotating your input you can use the `--vcf_filter` argument as follows:
 
 `--vcf_filter <your_data.vcf.gz>,<label>[<CUSTOM_INFO_FIELD1>,<CUSTOM_INFO_FIELD2>]`
 
@@ -20,9 +20,15 @@ If your VCF(s) provided to --vcf_filter have other custom INFO fields you want t
 
 In the example below, we provide two VCFs to be used as VCF filters. The first contains variants from a control cohort and will be used to add AF and AN data labelled in the output as VASE\_ControlCohort\_AF and VASE\_ControlCohort\_AN. For the second VCF we want to add data from custom INFO fields called FOO and BAR to matching variants in our input.
 
-~~~
-vase -i input.bcf --vcf_filter controls.vcf.gz,ControlCohort custom.vcf.gz,Custom1,FOO,BAR -o out.bcf
-~~~
+`vase -i input.bcf --vcf_filter controls.vcf.gz,ControlCohort custom.vcf.gz,Custom1,FOO,BAR -o annotated.bcf`
+
+If you want to filter to only output variants with an allele frequency (AF) < 1% in these VCFs at the same time:
+
+`vase -i input.bcf --vcf_filter controls.vcf.gz,ControlCohort custom.vcf.gz,Custom1,FOO,BAR --freq 0.01 -o filtered.bcf`
+
+If you wanted to filter on these AF annotations in a later run you can use the `--info_filters` option as follows:
+
+`vase -i annotated.bcf --info_filters "VASE_ControlCohort_AF<0.01"`
 
 ## Special Case VCF Filters
 
@@ -60,4 +66,38 @@ The `--build` and `--max_build` arguments also provide the option to filter vari
 
 VCFs from [ClinVar](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/) can also be used as a special case for annotating variants. These VCFs have information on whether an allele has been annotated as pathogenic, likely pathogenic, uncertain significance, likely benign or benign in ClinVar. In addition to adding these annotations for matching variants to your VCF, you can provide the `--clinvar_path` flag to tell VASE to retain variants that are labelled as likely pathogenic or pathogenic in ClinVar even if they otherwise fail allele frequency filters.
 
+## Outputting Matching/Novel Variants
 
+VASE provides two options, `--filter_novel` and `--filter_known`, for filtering variants that are present/not present in other VCFs. For example, if we wanted to remove any variant present in another VCF:
+
+`vase -i input.bcf --vcf_filter other.vcf.gz,Other --filter_known -o novel.bcf`
+
+Or to output only variants that are present in another VCF:
+
+`vase -i input.bcf --vcf_filter other.vcf.gz,Other --filter_novel -o known.bcf`
+
+If we only wanted to variants that are relatively common (5% or higher) in gnomAD populations:
+
+~~~
+vase -i input.bcf \
+-g gnomad.exomes.r2.1.1.sites.vcf.bgz gnomad.genomes.r2.1.1.sites.vcf.bgz \
+--min_freq 0.05 \
+--filter_novel \
+-o common_vars.bcf
+~~~
+
+Like `--freq` and `--min_freq` arguments, by default `--filter_known` and `--filter_novel` will identify previously annotated gnomAD and dbSNP information and filter accordingly. So, the above example will also work for a file that has previously been annotated with gnomAD information:
+
+
+~~~
+#annotate gnomAD frequency information
+vase -i input.bcf \
+-g gnomad.exomes.r2.1.1.sites.vcf.bgz gnomad.genomes.r2.1.1.sites.vcf.bgz \
+-o annotated.bcf
+
+#filter pre-annotated VCF
+vase -i annotated.bcf \
+--min_freq 0.05 \
+--filter_novel \
+-o common_vars.bcf
+~~~
