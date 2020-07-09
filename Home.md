@@ -14,7 +14,11 @@ VASE stands for Variant Annotation, Segregation and Exclusion. It provides a pro
 
 ## Installation
 
-VASE requires python3 and can be installed using pip or the setup.py script included in the repo. For installation instructions see the [README](https://github.com/gantzgraf/vase).
+VASE requires python3 and can be installed using pip or the setup.py script included in the repo. Assuming your system has git and pip installed, the easiest way to install VASE with full functionality is as follows:
+
+`pip3 install git+git://github.com/david-a-parry/vase.git#egg=project[BGZIP,REPORTER,MYGENE] --user`
+
+For more detailed installation instructions see the [README](https://github.com/gantzgraf/vase). 
 
 ## Examples
 
