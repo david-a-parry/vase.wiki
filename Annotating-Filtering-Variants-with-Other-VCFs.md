@@ -6,7 +6,7 @@ Because VCF/BCF files are the de facto standard for storing genetic variants, VA
 
 To use a VCF for filtering or annotation (`--vcf_filter`) it must be either a bgzip compressed and tabix-indexed VCF or an indexed BCF. 
 
-Your input (`--input`) VCF does not need to be compressed or sorted, but it is highly recommended that you use a sorted input VCF which will allow VASE to use a much faster look-up algorithm.
+Your input (`--input`) VCF does not need to be compressed or sorted, but it is **highly recommended that you use a sorted input VCF** which will allow VASE to use a much faster look-up algorithm.
 
 ### Custom VCF Filtering
 
